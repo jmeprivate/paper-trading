@@ -1,0 +1,23 @@
+Simulador de bolsa con dinero ficticio - entrega 1
+
+Necesita Python 3.12 o superior. Nada mas que instalar. Probado solo en Windows.
+  cd paper-trading
+  python servidor.py            y abrir http://127.0.0.1:8765
+  python -m unittest -v         pruebas
+
+Fallos conocidos (gravedad baja):
+- test_dentro_del_repo falla fuera de un repositorio git: es la prueba, no el programa.
+- La prueba test_cuerpo_y_rutas_no_publicadas falla a veces en Windows (WinError 10053).
+- Si se pulsa Revisar con una busqueda en curso, la vista previa puede quedar bajo otra ficha.
+- Las tablas anchas se cortan por la derecha; el grafico comparativo necesita mas de un dia.
+- Las ordenes pendientes solo se revisan con el programa en marcha.
+
+Las cotizaciones vienen de una API de Yahoo no documentada: uso personal.
+
+Encontrados por el tester (sin arreglar):
+- (Medio-alto) Los mensajes de error salen al final de la pagina, bajo el pie: si un boton parece no hacer
+  nada, baja del todo.
+- (Medio) --comision-pct es una fraccion: 0.005 = 0,5 %. Con 0.5 cobra el 50 %. Por defecto es 0.
+- Tras buscar un ticker inexistente queda la ficha anterior; el aviso "Orden N" tambien se queda.
+- En ordenes a mercado se ve la etiqueta "Limite"; la columna "Reserva" sigue en ordenes cerradas.
+- /api/cotizacion con mas de 5 parametros da error 500.

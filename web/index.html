@@ -1,0 +1,34 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper trading (simulación)</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header id="aviso-simulacion" class="aviso">SIMULACIÓN: dinero ficticio.</header>
+<main>
+<section id="panel"><h1>Cuenta</h1><div class="tarjetas">
+<div class="tarjeta" id="c-patrimonio"><span class="etiqueta">Patrimonio</span><span class="valor"></span></div>
+<div class="tarjeta" id="c-efectivo"><span class="etiqueta">Efectivo</span><span class="valor"></span></div>
+<div class="tarjeta" id="c-reservado"><span class="etiqueta">Reservado</span><span class="valor"></span></div>
+<div class="tarjeta" id="c-disponible"><span class="etiqueta">Disponible</span><span class="valor"></span></div>
+<div class="tarjeta" id="c-invertido"><span class="etiqueta">Invertido</span><span class="valor"></span></div>
+<div class="tarjeta" id="c-resultado"><span class="etiqueta">Resultado</span><span class="valor"></span></div>
+</div><p id="panel-faltan" class="nota"></p></section>
+<section id="indices"><h2>Mercado</h2><div id="indices-lista" class="tarjetas"></div><div id="cambio-eurusd" class="tarjeta"></div></section>
+<section id="buscar"><h2>Buscar instrumento</h2><form id="form-buscar"><label for="buscar-simbolo">Símbolo</label><input id="buscar-simbolo" maxlength="20" placeholder="AAPL o SAN.MC"><button>Buscar</button></form>
+<div id="ficha" hidden><h2 id="ficha-nombre"></h2><p id="ficha-precio"></p><p id="ficha-dato" class="nota"></p>
+<div id="ficha-rangos"><button type="button" data-rango="1d">1d</button><button type="button" data-rango="5d">5d</button><button type="button" data-rango="1mo">1mo</button><button type="button" data-rango="6mo">6mo</button><button type="button" data-rango="1y">1y</button><button type="button" data-rango="5y">5y</button></div>
+<svg id="ficha-grafico" viewBox="0 0 640 240" role="img"></svg><p id="ficha-no-operable" class="error" hidden></p>
+<form id="form-orden"><label for="o-lado">Operación</label><select id="o-lado"><option value="compra">Comprar</option><option value="venta">Vender</option></select><label for="o-tipo">Tipo</label><select id="o-tipo"><option value="mercado">A mercado</option><option value="limitada">Limitada</option></select><label for="o-cantidad">Cantidad</label><input id="o-cantidad" inputmode="numeric" maxlength="7"><label for="o-limite">Límite</label><input id="o-limite" inputmode="decimal" maxlength="13" hidden><button id="o-revisar">Revisar orden</button></form>
+<div id="vista-previa" hidden><dl id="vp-datos"></dl><ul id="vp-avisos"></ul><button id="vp-confirmar">Confirmar orden</button><button id="vp-volver" type="button">Volver</button></div><p id="orden-resultado"></p></div></section>
+<section id="posiciones"><h2>Posiciones</h2><div class="tabla"><table id="tabla-posiciones"><thead><tr><th>Símbolo</th><th>Nombre</th><th>Cantidad</th><th>Reservadas</th><th>Precio medio (€)</th><th>Precio (divisa)</th><th>Valor (€)</th><th>No realizado (€)</th><th>Dato</th></tr></thead><tbody></tbody></table></div></section>
+<section id="ordenes"><h2>Órdenes</h2><div class="tabla"><table id="tabla-ordenes"><thead><tr><th>Id</th><th>Fecha</th><th>Símbolo</th><th>Lado</th><th>Tipo</th><th>Cantidad</th><th>Límite</th><th>Reserva (€)</th><th>Estado</th><th>Motivo</th><th>Acción</th></tr></thead><tbody></tbody></table></div></section>
+<section id="historial"><h2>Movimientos</h2><div class="tabla"><table id="tabla-movimientos"><thead><tr><th>Fecha</th><th>Tipo</th><th>Símbolo</th><th>Cantidad</th><th>Precio</th><th>Divisa</th><th>Cambio</th><th>Bruto (€)</th><th>Comisión (€)</th><th>Importe (€)</th><th>Hora del dato</th></tr></thead><tbody></tbody></table></div></section>
+<section id="comparativa"><h2>Comparativa</h2><p id="comp-aviso" class="nota"></p><svg id="comp-grafico" viewBox="0 0 640 240" role="img"></svg><ul id="comp-leyenda"></ul></section>
+</main><footer>Datos: Yahoo Finance (API no documentada), pueden ir retrasados. Simulación sin valor real.</footer><p id="error-global" class="error" role="alert"></p>
+</body>
+</html>
